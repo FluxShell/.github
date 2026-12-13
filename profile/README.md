@@ -1,3 +1,5 @@
+![FluxShell](./banner.svg)
+
 # ❯_ FluxShell
 
 ## Your terminal. Anywhere.
