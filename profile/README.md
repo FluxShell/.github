@@ -14,9 +14,9 @@ FluxShell is a free terminal, SSH/SFTP client, developer workspace and remote co
 
 | Компонент / Component | Версия / Version | Канал / Channel |
 | --- | --- | --- |
-| **FluxShell Android** | `0.1.0-alpha.4.5.4` (versionCode 29, ARM64, signed APK) | Alpha (предварительный) |
-| **FluxShell Desktop** (Windows x64) | `0.1.0-alpha.8.4` (предыдущая 8.3 в релизах) | Alpha (предварительный) |
-| **FluxShell Relay** (self-hosted) | `1.0.0` (исходники и Docker Compose + Caddy) | Alpha |
+| **FluxShell Android** | `0.1.0-alpha.4.5.5` (versionCode 30, ARM64, signed APK) | Alpha (предварительный) |
+| **FluxShell Desktop** (Windows x64) | `0.1.0-alpha.8.7` (предыдущая 8.3 в релизах) | Alpha (предварительный) |
+| **FluxShell Relay** (self-hosted) | `1.0.1` (исходники и Docker Compose + Caddy) | Alpha |
 
 Все текущие сборки — **предварительные Alpha**. Стабильный канал обновлений пока не содержит релизов. / All current builds are **pre-release Alpha**; the Stable update channel has no release yet.
 
@@ -43,14 +43,14 @@ FluxShell is a free terminal, SSH/SFTP client, developer workspace and remote co
 
 ## Установка / Install
 
-- **Android:** подписанный ARM64 APK из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) — `FluxShell-0.1.0-alpha.4.5.4-arm64.apk`, существующий сертификат FluxShell (`ac3a688b…b555f`).
-- **Windows:** `FluxShell-0.1.0-alpha.8.4-Setup-x64.exe` из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) (self-contained, x64). Alpha-установщик без Authenticode — проверяйте SHA-256.
-- **Relay:** архив исходников `FluxShell-Relay-1.0.0-src.tar.gz` и инструкция на [сайте](https://fluxshell.github.io/relay.html).
+- **Android:** подписанный ARM64 APK из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) — `FluxShell-0.1.0-alpha.4.5.5-arm64.apk`, существующий сертификат FluxShell (`ac3a688b…b555f`).
+- **Windows:** `FluxShell-0.1.0-alpha.8.7-Setup-x64.exe` из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) (self-contained, x64). Alpha-установщик без Authenticode — проверяйте SHA-256.
+- **Relay:** архив исходников `FluxShell-Relay-1.0.1-src.tar.gz` и инструкция на [сайте](https://fluxshell.github.io/relay.html).
 
 ## Безопасность и статус / Security and status
 
 - E2EE, HTTPS с проверкой сертификатов и ограничения доступа не ослабляются; секреты, пароли, ключи, базы данных и конфигурация серверов не публикуются.
-- **Честно о проверках:** живой сеанс Android через Relay пока **не подтверждён** (нет физического устройства); проверены автономные тесты, сборки, подпись APK, LAN-интеграция и публичный HTTPS/WSS на уровне протокола. Docker Compose/Caddy/HTTPS для Relay в среде разработки не запускались. Независимый аудит безопасности не проводился.
+- **Честно о проверках:** на физическом устройстве iQOO I2405 (Android 15, QA-сборка 4.5.5) проверены Sync 2.0 Android↔Windows и FluxShell Remote Android→Windows через публичный Relay (PASS). Не проверялись: Windows→Windows Remote, live MFA/приглашения/лимиты, восстановление бэкапа Relay, часть разделов Android UI; независимый аудит безопасности не проводился.
 - Поддержка и сообщения об ошибках: [Issues](https://github.com/FluxShell/fluxshell-app/issues). Уязвимости — через приватные GitHub Security Advisories, см. [SECURITY.md](https://github.com/FluxShell/fluxshell-app/blob/main/SECURITY.md).
 
 ---
