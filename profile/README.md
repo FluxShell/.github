@@ -2,46 +2,56 @@
 
 # ❯_ FluxShell
 
-## Your terminal. Anywhere.
+**Терминал. SSH/SFTP. Sync 2.0 E2EE. FluxShell Remote. Android и Windows.**  
+**Terminal. SSH/SFTP. E2EE Sync 2.0. FluxShell Remote. Android and Windows.**
 
-**Android terminal, SSH client and portable Linux workspace.**
+[Официальный сайт / Website](https://fluxshell.github.io/) · [Скачать / Download](https://fluxshell.github.io/download.html) · [Релизы / Releases](https://github.com/FluxShell/fluxshell-releases/releases) · [Документация / Docs](https://fluxshell.github.io/docs.html) · [Issues](https://github.com/FluxShell/fluxshell-app/issues)
 
-[Download Alpha](https://github.com/FluxShell/fluxshell-releases/releases) · [Source code](https://github.com/FluxShell/fluxshell-app) · [Package repository](https://github.com/FluxShell/fluxshell-repository)
+FluxShell — бесплатный терминал, SSH/SFTP-клиент, рабочее пространство разработчика и средство удалённого управления для Android и Windows (на основе Termux, GPL-3.0-only). Без рекламы, обязательной регистрации и платных подписок.  
+FluxShell is a free terminal, SSH/SFTP client, developer workspace and remote control tool for Android and Windows (based on Termux, GPL-3.0-only), with no ads, mandatory registration or paid subscriptions.
 
-## Features
+## Актуальные версии / Current versions
 
-- Linux terminal environment
-- SSH connection manager
-- SFTP file browser
-- Split-screen terminal workspace
-- Keyboard Studio and Theme Studio
-- Command Library
-- Signed APT package repository
+| Компонент / Component | Версия / Version | Канал / Channel |
+| --- | --- | --- |
+| **FluxShell Android** | `0.1.0-alpha.4.5.4` (versionCode 29, ARM64, signed APK) | Alpha (предварительный) |
+| **FluxShell Desktop** (Windows x64) | `0.1.0-alpha.8.4` (предыдущая 8.3 в релизах) | Alpha (предварительный) |
+| **FluxShell Relay** (self-hosted) | `1.0.0` (исходники и Docker Compose + Caddy) | Alpha |
 
-## Project ecosystem
+Все текущие сборки — **предварительные Alpha**. Стабильный канал обновлений пока не содержит релизов. / All current builds are **pre-release Alpha**; the Stable update channel has no release yet.
 
-| Repository | Purpose |
+## Компоненты / Components
+
+| Репозиторий / Repository | Назначение / Purpose |
 | --- | --- |
-| [fluxshell-app](https://github.com/FluxShell/fluxshell-app) | Android application |
-| [fluxshell-packages](https://github.com/FluxShell/fluxshell-packages) | Package recipes and build system |
-| [fluxshell-repository](https://github.com/FluxShell/fluxshell-repository) | APT package distribution |
-| [fluxshell-releases](https://github.com/FluxShell/fluxshell-releases) | APK releases and build materials |
+| [fluxshell-app](https://github.com/FluxShell/fluxshell-app) | Исходники Android, Windows Desktop и Relay, документация, F-Droid-заметки / Android, Windows Desktop and Relay sources, docs, F-Droid notes |
+| [fluxshell-releases](https://github.com/FluxShell/fluxshell-releases) | Официальные подписанные релизы: APK, Setup.exe, архив Relay, SHA256SUMS / Official signed releases: APK, Setup.exe, Relay archive, SHA256SUMS |
+| [fluxshell.github.io](https://github.com/FluxShell/fluxshell.github.io) | Официальный сайт RU/EN: загрузка, инструкции, гайд по Relay, FAQ, безопасность / Official RU/EN website |
+| [fluxshell-repository](https://github.com/FluxShell/fluxshell-repository) | Подписанный APT-репозиторий и HTTPS-манифесты обновлений Android/Windows / Signed APT repository and Android/Windows update manifests |
+| [fluxshell-packages](https://github.com/FluxShell/fluxshell-packages) | Рецепты сборки Linux-пакетов для FluxShell / Linux package build recipes and tooling |
+| [.github](https://github.com/FluxShell/.github) | Профиль организации и оформление / Organization profile and branding |
 
-## Development roadmap
+## Возможности / Features
 
-- Application update system
-- SSH jump host support
-- Improved connection recovery
-- Refined terminal notifications
-- Expanded package ecosystem
+- **Терминал / Terminal:** Termux-оболочка на Android, ConPTY (PowerShell/CMD/WSL) на Windows, вкладки, поиск, настройка шрифта.
+- **SSH, SFTP, tmux, ProxyJump:** профили и группы, ключи/пароли/SSH Agent, проверка ключа сервера, постоянные tmux-сессии, jump-хосты, очередь передач SFTP и редактор.
+- **Flux AI:** Codex (Windows локально/по SSH; Android в SSH-сессии), OpenCode (Windows ACP), OpenAI-совместимый API (Windows). Пользователь подключает собственный аккаунт или API-ключ.
+- **Sync 2.0 · E2EE:** ECDSA P-256, ECDH P-256 + HKDF-SHA256, AES-256-GCM; синхронизация профилей, настроек и (по отдельному согласию) паролей SSH; приватные SSH-ключи и AI-ключи не передаются. Режимы LAN, Cloud, Self-hosted, AUTO.
+- **FluxShell Remote:** управление Windows-ПК с Android или другого ПК; выключен по умолчанию, права на доверенное устройство, обязательное подтверждение каждого сеанса, видимый индикатор и мгновенное отключение; без unattended-доступа.
+- **Безопасные обновления:** Android — HTTPS-манифест, SHA-256 и проверка подписи APK, установка с подтверждением (F-Droid-сборка без self-update); Windows 8.4+ — выбор канала Alpha/Stable, HTTPS-манифест, проверка SHA-256, без автоустановки.
+- **Встроенное руководство:** 28 статей RU/EN, поиск, 6 мастеров настройки, работа без интернета.
 
-## Project status
+## Установка / Install
 
-FluxShell is currently in alpha development. Features may change and some components require further testing. Distribution and licensing review is ongoing.
+- **Android:** подписанный ARM64 APK из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) — `FluxShell-0.1.0-alpha.4.5.4-arm64.apk`, существующий сертификат FluxShell (`ac3a688b…b555f`).
+- **Windows:** `FluxShell-0.1.0-alpha.8.4-Setup-x64.exe` из [релизов](https://github.com/FluxShell/fluxshell-releases/releases) (self-contained, x64). Alpha-установщик без Authenticode — проверяйте SHA-256.
+- **Relay:** архив исходников `FluxShell-Relay-1.0.0-src.tar.gz` и инструкция на [сайте](https://fluxshell.github.io/relay.html).
 
-## Acknowledgements
+## Безопасность и статус / Security and status
 
-FluxShell is based on [Termux](https://github.com/termux). We acknowledge the original developers and contributors. See individual repositories for applicable licenses and notices.
+- E2EE, HTTPS с проверкой сертификатов и ограничения доступа не ослабляются; секреты, пароли, ключи, базы данных и конфигурация серверов не публикуются.
+- **Честно о проверках:** живой сеанс Android через Relay пока **не подтверждён** (нет физического устройства); проверены автономные тесты, сборки, подпись APK, LAN-интеграция и публичный HTTPS/WSS на уровне протокола. Docker Compose/Caddy/HTTPS для Relay в среде разработки не запускались. Независимый аудит безопасности не проводился.
+- Поддержка и сообщения об ошибках: [Issues](https://github.com/FluxShell/fluxshell-app/issues). Уязвимости — через приватные GitHub Security Advisories, см. [SECURITY.md](https://github.com/FluxShell/fluxshell-app/blob/main/SECURITY.md).
 
 ---
 
